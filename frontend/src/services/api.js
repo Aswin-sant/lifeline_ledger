@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 // In dev/preview Vite proxies /api to FastAPI. For a deployed API set VITE_API_URL.
-export const API_BASE = import.meta.env?.VITE_API_URL || ''
+export const API_BASE = import.meta.env?.VITE_API_URL || 'https://lifeline-ledger-9t74.onrender.com'
 const api = axios.create({ baseURL: API_BASE, timeout: 15000 })
 
 const TOKEN_KEY = 'll_token', USER_KEY = 'll_user'
