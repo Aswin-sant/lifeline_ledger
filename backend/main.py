@@ -21,6 +21,17 @@ async def lifespan(_app):
 app = FastAPI(title="Lifeline Ledger API", version="1.0.0", lifespan=lifespan,
               description="Offline-first, cryptographically verifiable disaster-relief distribution. Demo data is fictional.")
 
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://lifeline-ledger.vercel.app"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 origins = [o for o in os.getenv("LL_CORS_ORIGINS", "http://localhost:5173,http://localhost:4173,http://127.0.0.1:5173,http://127.0.0.1:4173").split(",") if o]
 app.add_middleware(CORSMiddleware, allow_origins=origins,
                    allow_origin_regex=r"^https?://(192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$",
