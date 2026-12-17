@@ -1,7 +1,33 @@
+# Node.js
 node_modules/
 dist/
+
+# Python
 __pycache__/
 *.pyc
 .pytest_cache/
+.venv/
+venv/
+
+# Database
 backend/lifeline.db*
+*.sqlite
+*.sqlite3
+
+# Private keys
 backend/keys/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Nested Git backup
+frontend/.git-backup/
